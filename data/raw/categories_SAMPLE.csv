@@ -1,0 +1,7 @@
+category,unit_price_pkr,unit_cost_pkr,mean_units_per_day,price_elasticity_assumed
+Staples,420,365,95,-1.1
+Dairy & Eggs,180,148,140,-1.5
+Snacks & Drinks,120,88,210,-2.4
+Household,350,272,65,-2.0
+Personal Care,260,190,55,-2.2
+Fresh Produce,150,118,160,-1.7

@@ -1,0 +1,4 @@
+staff,staff_cost,capacity_units,utilisation_base_pct,utilisation_recommended_pct,utilisation_price_cut_pct,feasible_recommended,feasible_price_cut,net_at_recommended
+5,225000,21000,110.9857,90.4442,131.5272,True,False,676988.7467
+6,270000,25200,92.4881,75.3702,109.606,True,False,631988.7467
+7,315000,29400,79.2755,64.603,93.948,True,True,586988.7467

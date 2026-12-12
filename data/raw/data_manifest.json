@@ -1,0 +1,30 @@
+{
+  "sample": true,
+  "business": "Mianwali General Store (fictional)",
+  "seed": 44,
+  "start": "2026-09-14",
+  "days": 90,
+  "end": "2026-12-12",
+  "categories": [
+    "Staples",
+    "Dairy & Eggs",
+    "Snacks & Drinks",
+    "Household",
+    "Personal Care",
+    "Fresh Produce"
+  ],
+  "daily_rows": 540,
+  "fixed_costs_monthly_pkr": {
+    "rent": 180000,
+    "utilities": 65000,
+    "other_fixed": 55000,
+    "staff_count": 6,
+    "wage_per_staff": 45000,
+    "capacity_units_per_staff": 4200
+  },
+  "notes": [
+    "Shelf price and unit cost are constant per category in the SAMPLE history, so elasticity cannot be estimated from it; elasticities are stated assumptions, stress-tested in the sensitivity grid.",
+    "Baseline month = 90-day totals / 3 (a 30-day month).",
+    "Demand model: units' = units x (1 + elasticity x price change), floored at zero. Linear approximation, valid for the -10%..+20% range modelled, not beyond it."
+  ]
+}

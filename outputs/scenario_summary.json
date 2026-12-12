@@ -1,0 +1,357 @@
+{
+  "sample": true,
+  "business": "Mianwali General Store (fictional)",
+  "history": {
+    "days": 90,
+    "start": "2026-09-14",
+    "end": "2026-12-12",
+    "units_90d": 69921,
+    "revenue_90d": 14589160,
+    "gross_profit_90d": 2936600,
+    "categories": 6
+  },
+  "fixed_costs": {
+    "rent": 180000,
+    "utilities": 65000,
+    "other_fixed": 55000,
+    "staff_count": 6,
+    "wage_per_staff": 45000,
+    "capacity_units_per_staff": 4200,
+    "nonstaff_fixed": 300000,
+    "total_monthly": 570000
+  },
+  "base_month": {
+    "units": 23307.0,
+    "revenue": 4863053.33,
+    "gross_profit": 978866.67,
+    "net_profit": 408866.67
+  },
+  "base_margin_pct": 20.13,
+  "weighted_elasticity": -1.72,
+  "categories": [
+    {
+      "category": "Dairy & Eggs",
+      "units_per_month": 4525.67,
+      "unit_price_pkr": 180,
+      "unit_cost_pkr": 148,
+      "elasticity_assumed": -1.5,
+      "revenue_per_month": 814620.0,
+      "gross_profit_per_month": 144821.33
+    },
+    {
+      "category": "Fresh Produce",
+      "units_per_month": 5094.67,
+      "unit_price_pkr": 150,
+      "unit_cost_pkr": 118,
+      "elasticity_assumed": -1.7,
+      "revenue_per_month": 764200.0,
+      "gross_profit_per_month": 163029.33
+    },
+    {
+      "category": "Household",
+      "units_per_month": 2050.67,
+      "unit_price_pkr": 350,
+      "unit_cost_pkr": 272,
+      "elasticity_assumed": -2.0,
+      "revenue_per_month": 717733.33,
+      "gross_profit_per_month": 159952.0
+    },
+    {
+      "category": "Personal Care",
+      "units_per_month": 1797.0,
+      "unit_price_pkr": 260,
+      "unit_cost_pkr": 190,
+      "elasticity_assumed": -2.2,
+      "revenue_per_month": 467220.0,
+      "gross_profit_per_month": 125790.0
+    },
+    {
+      "category": "Snacks & Drinks",
+      "units_per_month": 6777.0,
+      "unit_price_pkr": 120,
+      "unit_cost_pkr": 88,
+      "elasticity_assumed": -2.4,
+      "revenue_per_month": 813240.0,
+      "gross_profit_per_month": 216864.0
+    },
+    {
+      "category": "Staples",
+      "units_per_month": 3062.0,
+      "unit_price_pkr": 420,
+      "unit_cost_pkr": 365,
+      "elasticity_assumed": -1.1,
+      "revenue_per_month": 1286040.0,
+      "gross_profit_per_month": 168410.0
+    }
+  ],
+  "scenarios": [
+    {
+      "price_change": -0.1,
+      "units": 27620.72,
+      "revenue": 5128323.66,
+      "gross_profit": 588727.77,
+      "gross_profit_same_volume": 492561.33,
+      "fixed_costs": 570000,
+      "net_profit": 18727.77,
+      "net_vs_base": -390138.89,
+      "volume_retention": 1.19
+    },
+    {
+      "price_change": -0.05,
+      "units": 25463.86,
+      "revenue": 5016565.6,
+      "gross_profit": 804674.32,
+      "gross_profit_same_volume": 735714.0,
+      "fixed_costs": 570000,
+      "net_profit": 234674.32,
+      "net_vs_base": -174192.34,
+      "volume_retention": 1.09
+    },
+    {
+      "price_change": 0.0,
+      "units": 23307.0,
+      "revenue": 4863053.33,
+      "gross_profit": 978866.67,
+      "gross_profit_same_volume": 978866.67,
+      "fixed_costs": 570000,
+      "net_profit": 408866.67,
+      "net_vs_base": 0.0,
+      "volume_retention": 1.0
+    },
+    {
+      "price_change": 0.05,
+      "units": 21150.14,
+      "revenue": 4667786.87,
+      "gross_profit": 1111304.81,
+      "gross_profit_same_volume": 1222019.33,
+      "fixed_costs": 570000,
+      "net_profit": 541304.81,
+      "net_vs_base": 132438.14,
+      "volume_retention": 0.91
+    },
+    {
+      "price_change": 0.1,
+      "units": 18993.28,
+      "revenue": 4430766.19,
+      "gross_profit": 1201988.75,
+      "gross_profit_same_volume": 1465172.0,
+      "fixed_costs": 570000,
+      "net_profit": 631988.75,
+      "net_vs_base": 223122.08,
+      "volume_retention": 0.81
+    },
+    {
+      "price_change": 0.15,
+      "units": 16836.42,
+      "revenue": 4151991.32,
+      "gross_profit": 1250918.48,
+      "gross_profit_same_volume": 1708324.67,
+      "fixed_costs": 570000,
+      "net_profit": 680918.48,
+      "net_vs_base": 272051.81,
+      "volume_retention": 0.72
+    },
+    {
+      "price_change": 0.2,
+      "units": 14679.57,
+      "revenue": 3831462.24,
+      "gross_profit": 1258094.01,
+      "gross_profit_same_volume": 1951477.33,
+      "fixed_costs": 570000,
+      "net_profit": 688094.01,
+      "net_vs_base": 279227.35,
+      "volume_retention": 0.63
+    }
+  ],
+  "best_scenario": {
+    "price_change": 0.2,
+    "net_profit": 688094.01,
+    "net_vs_base": 279227.35
+  },
+  "recommended": {
+    "price_change": 0.1,
+    "units": 18993.28,
+    "revenue": 4430766.19,
+    "gross_profit": 1201988.75,
+    "net_profit": 631988.75,
+    "net_vs_base": 223122.08,
+    "net_gain_pct": 54.57,
+    "volume_retention_pct": 81.49,
+    "retention_to_match_base_gp_pct": 66.81,
+    "breakeven_units": 9006.88
+  },
+  "price_cut_10": {
+    "net_profit": 18727.77,
+    "net_vs_base": -390138.89,
+    "units": 27620.72
+  },
+  "breakeven_base_units": 13571.81,
+  "sensitivity_elasticity": {
+    "elasticities": [
+      -0.6,
+      -1.0,
+      -1.4,
+      -1.8,
+      -2.2
+    ],
+    "rows": [
+      {
+        "price_change": -0.1,
+        "e_-0.6": -47884.99,
+        "e_-1.0": -28182.53,
+        "e_-1.4": -8480.08,
+        "e_-1.8": 11222.37,
+        "e_-2.2": 30924.83
+      },
+      {
+        "price_change": -0.05,
+        "e_-0.6": 187785.42,
+        "e_-1.0": 202499.7,
+        "e_-1.4": 217213.98,
+        "e_-1.8": 231928.26,
+        "e_-2.2": 246642.54
+      },
+      {
+        "price_change": 0.0,
+        "e_-0.6": 408866.67,
+        "e_-1.0": 408866.67,
+        "e_-1.4": 408866.67,
+        "e_-1.8": 408866.67,
+        "e_-2.2": 408866.67
+      },
+      {
+        "price_change": 0.05,
+        "e_-0.6": 615358.75,
+        "e_-1.0": 590918.37,
+        "e_-1.4": 566477.98,
+        "e_-1.8": 542037.59,
+        "e_-2.2": 517597.21
+      },
+      {
+        "price_change": 0.1,
+        "e_-0.6": 807261.68,
+        "e_-1.0": 748654.8,
+        "e_-1.4": 690047.92,
+        "e_-1.8": 631441.04,
+        "e_-2.2": 572834.16
+      },
+      {
+        "price_change": 0.15,
+        "e_-0.6": 984575.45,
+        "e_-1.0": 882075.97,
+        "e_-1.4": 779576.49,
+        "e_-1.8": 677077.01,
+        "e_-2.2": 574577.53
+      },
+      {
+        "price_change": 0.2,
+        "e_-0.6": 1147300.05,
+        "e_-1.0": 991181.87,
+        "e_-1.4": 835063.68,
+        "e_-1.8": 678945.49,
+        "e_-2.2": 522827.31
+      }
+    ]
+  },
+  "sensitivity_cost": {
+    "cost_inflations": [
+      0.0,
+      0.05,
+      0.1,
+      0.15
+    ],
+    "rows": [
+      {
+        "price_change": -0.1,
+        "c_0.0": 18727.77,
+        "c_0.05": -208252.02,
+        "c_0.1": -435231.82,
+        "c_0.15": -662211.61
+      },
+      {
+        "price_change": -0.05,
+        "c_0.0": 234674.32,
+        "c_0.05": 24079.76,
+        "c_0.1": -186514.81,
+        "c_0.15": -397109.37
+      },
+      {
+        "price_change": 0.0,
+        "c_0.0": 408866.67,
+        "c_0.05": 214657.33,
+        "c_0.1": 20448.0,
+        "c_0.15": -173761.33
+      },
+      {
+        "price_change": 0.05,
+        "c_0.0": 541304.81,
+        "c_0.05": 363480.71,
+        "c_0.1": 185656.6,
+        "c_0.15": 7832.5
+      },
+      {
+        "price_change": 0.1,
+        "c_0.0": 631988.75,
+        "c_0.05": 470549.87,
+        "c_0.1": 309111.0,
+        "c_0.15": 147672.13
+      },
+      {
+        "price_change": 0.15,
+        "c_0.0": 680918.48,
+        "c_0.05": 535864.84,
+        "c_0.1": 390811.2,
+        "c_0.15": 245757.56
+      },
+      {
+        "price_change": 0.2,
+        "c_0.0": 688094.01,
+        "c_0.05": 559425.6,
+        "c_0.1": 430757.19,
+        "c_0.15": 302088.78
+      }
+    ]
+  },
+  "staffing": [
+    {
+      "staff": 5,
+      "staff_cost": 225000,
+      "capacity_units": 21000,
+      "utilisation_base_pct": 110.99,
+      "utilisation_recommended_pct": 90.44,
+      "utilisation_price_cut_pct": 131.53,
+      "feasible_recommended": true,
+      "feasible_price_cut": false,
+      "net_at_recommended": 676988.75
+    },
+    {
+      "staff": 6,
+      "staff_cost": 270000,
+      "capacity_units": 25200,
+      "utilisation_base_pct": 92.49,
+      "utilisation_recommended_pct": 75.37,
+      "utilisation_price_cut_pct": 109.61,
+      "feasible_recommended": true,
+      "feasible_price_cut": false,
+      "net_at_recommended": 631988.75
+    },
+    {
+      "staff": 7,
+      "staff_cost": 315000,
+      "capacity_units": 29400,
+      "utilisation_base_pct": 79.28,
+      "utilisation_recommended_pct": 64.6,
+      "utilisation_price_cut_pct": 93.95,
+      "feasible_recommended": true,
+      "feasible_price_cut": true,
+      "net_at_recommended": 586988.75
+    }
+  ],
+  "assumptions": [
+    "Uniform price change across all 6 categories.",
+    "Linear demand: units' = units x (1 + elasticity x price change), floored at zero; modelled range -10%..+20% only.",
+    "Elasticities are assumptions, not estimates: the SAMPLE shelf price never changed, so history cannot identify them.",
+    "Unit costs and fixed costs held at baseline except where a sensitivity grid varies them; no competitor reaction, no mix shift beyond category elasticities, no stock-outs.",
+    "Baseline month = 90-day totals / 3."
+  ]
+}
