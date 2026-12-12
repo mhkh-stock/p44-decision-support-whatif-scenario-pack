@@ -14,10 +14,16 @@ under stated assumptions, so the owner chooses with eyes open.
 
 ## Step 1 — Baseline from history (never typed)
 
-90 days of daily sales by category land in SQLite
+The daily sales history by category lands in SQLite
 (`data/schema.sql`: raw → fact + category dimension + audit log).
-The baseline month is the 90-day totals divided by 3, exposed as the
-view `vw_category_monthly`. Every downstream number reads that view,
+The baseline month is the history totals scaled to a 30-day month
+(totals x 30 / history days; the SAMPLE's 90 days give totals / 3),
+exposed as the view `vw_category_monthly`. Units come from history
+and are valued at today's shelf price and unit cost, so a price
+change inside the history cannot break the baseline tie-out.
+Inputs are validated before anything is written — unknown
+categories, duplicate days, negative units or broken revenue
+arithmetic fail cleanly and the previous warehouse is kept. Every downstream number reads that view,
 so the model cannot drift from the history. `sql/analysis_queries.sql`
 Q1–Q6 describe the baseline; Q7–Q10 re-run the what-if in pure SQL as
 an independent cross-check of the Python model.
@@ -75,13 +81,16 @@ the gap is the safety margin.
 Capacity = staff × units-per-staff-per-month. Utilisation above
 100% means the scenario cannot be served. Price rises relax staffing;
 price cuts can force a hire — the pack prices both directions
-(5 / 6 / 7 staff) instead of assuming headcount is free.
+(one fewer / current / one more staff) instead of assuming
+headcount is free.
 
 ## Step 6 — Recommendation rule
 
-Recommend the smallest move that (a) beats base across the whole
+Recommend a staged move that (a) beats base across the whole
 elasticity grid, (b) keeps a wide retention safety margin, and
-(c) can be staged and measured — not the grid maximum. State what
+(c) can be measured after one month — not the grid maximum. If the
+staged move does not beat base on the stated assumptions, the pack
+says so plainly instead of recommending it anyway. State what
 would change the answer (elasticity reading after the trial month,
 cost inflation, competitor move).
 

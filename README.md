@@ -37,15 +37,14 @@ break-even volume, and the staffing consequence of each direction.
 - **Baseline month:** revenue PKR 4,863,053, gross profit
   PKR 978,867 (20.1% margin),
   fixed costs PKR 570,000, **net PKR 408,867/month**
-  on 23,307 units (90-day totals / 3).
+  on 23,307 units (90-day totals x 30/90).
 - **Recommended: +10% prices, staged** — net PKR 631,989/month
   (+223,122, +54.6% vs base) on
   81.5% of today's volume. Review one
   month of real volume, then consider +15%.
 - The modelled optimum is +20%
-  (PKR 688,094), but it beats +15% by only a small margin
-  and loses to +10% if demand is more elastic than assumed
-  (elasticity -2.2 grid row) — staging buys the real elasticity
+  (PKR 688,094), but it beats the next step by only a small margin and loses to +10% if demand is more elastic than assumed
+  (most-elastic grid column) — staging buys the real elasticity
   reading before committing.
 - **Safety margin:** at +10%, volume could fall to
   66.8% of today before gross
@@ -77,7 +76,8 @@ break-even volume, and the staffing consequence of each direction.
 ## The method (plainly stated)
 
 **Baseline, never typed:** 90 days of daily sales by category in
-SQLite; baseline month = 90-day totals / 3 (`vw_category_monthly`).
+SQLite; baseline month = 90-day totals x 30/90
+(`vw_category_monthly`), units valued at today's shelf price/cost.
 **Demand model:** `units' = units x (1 + elasticity x price change)`,
 per-category elasticity assumptions (revenue-weighted
 -1.72), claimed only for -10%..+20%.
@@ -107,7 +107,7 @@ staffing scenarios.
 | `outputs/sensitivity_elasticity_SAMPLE.csv` | Price × elasticity net-profit grid |
 | `outputs/sensitivity_cost_SAMPLE.csv` | Price × cost-inflation net-profit grid |
 | `outputs/breakeven_SAMPLE.csv` | Break-even units + retention floor per scenario |
-| `outputs/staffing_SAMPLE.csv` | 5/6/7-staff capacity, utilisation, net |
+| `outputs/staffing_SAMPLE.csv` | Staffing capacity, utilisation, net (one fewer / current / one more) |
 | `outputs/scenario_curve.png` | Net profit by price change with elasticity band |
 | `outputs/sensitivity_heatmap.png` | Price × elasticity heatmap |
 | `outputs/breakeven_chart.png` | Gross profit vs fixed costs, base vs +10% |

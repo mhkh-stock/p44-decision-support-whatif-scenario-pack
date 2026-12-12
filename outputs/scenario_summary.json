@@ -8,7 +8,8 @@
     "units_90d": 69921,
     "revenue_90d": 14589160,
     "gross_profit_90d": 2936600,
-    "categories": 6
+    "categories": 6,
+    "baseline_scale": 0.3333333333333333
   },
   "fixed_costs": {
     "rent": 180000,
@@ -178,7 +179,9 @@
     "net_gain_pct": 54.57,
     "volume_retention_pct": 81.49,
     "retention_to_match_base_gp_pct": 66.81,
-    "breakeven_units": 9006.88
+    "breakeven_units": 9006.88,
+    "beats_base": true,
+    "beats_base_all_elasticities": true
   },
   "price_cut_10": {
     "net_profit": 18727.77,
@@ -186,6 +189,13 @@
     "units": 27620.72
   },
   "breakeven_base_units": 13571.81,
+  "narrative": {
+    "best_margin_over_next": 7175.53,
+    "best_loses_to_recommended_at_most_elastic": true,
+    "cost_plus10_no_rise_net": 20448.0,
+    "cut_feasible_at_current_staff": false,
+    "one_fewer_staff_feasible_at_recommended": true
+  },
   "sensitivity_elasticity": {
     "elasticities": [
       -0.6,
@@ -352,6 +362,6 @@
     "Linear demand: units' = units x (1 + elasticity x price change), floored at zero; modelled range -10%..+20% only.",
     "Elasticities are assumptions, not estimates: the SAMPLE shelf price never changed, so history cannot identify them.",
     "Unit costs and fixed costs held at baseline except where a sensitivity grid varies them; no competitor reaction, no mix shift beyond category elasticities, no stock-outs.",
-    "Baseline month = 90-day totals / 3."
+    "Baseline month = 90-day totals x 30/90 (a 30-day month), units valued at today's shelf price/cost."
   ]
 }

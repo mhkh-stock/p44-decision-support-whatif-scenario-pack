@@ -5,10 +5,16 @@ Every number is read from outputs/scenario_summary.json, so the docs
 can never disagree with the model. Run: python3 src/build_docs.py
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if not (ROOT / "outputs/scenario_summary.json").exists():
+    print("FAIL: outputs/scenario_summary.json not found; "
+          "run src/analysis.py first", file=sys.stderr)
+    raise SystemExit(1)
 S = json.loads((ROOT / "outputs/scenario_summary.json").read_text())
+N = S["narrative"]
 base, rec, best, cut = (S["base_month"], S["recommended"],
                         S["best_scenario"], S["price_cut_10"])
 hist, fx = S["history"], S["fixed_costs"]
@@ -16,6 +22,89 @@ hist, fx = S["history"], S["fixed_costs"]
 
 def pkr(x):
     return f"PKR {x:,.0f}"
+
+
+def gain_pct():
+    return (f"+{rec['net_gain_pct']:.1f}% vs base"
+            if rec["net_gain_pct"] is not None else "vs base")
+
+
+def rec_headline():
+    if rec["beats_base"]:
+        return (f"**Recommended: +10% prices, staged** — net "
+                f"{pkr(rec['net_profit'])}/month\n"
+                f"  ({rec['net_vs_base']:+,.0f}, {gain_pct()}) on\n"
+                f"  {rec['volume_retention_pct']:.1f}% of today's volume. "
+                "Review one\n  month of real volume, then consider +15%.")
+    return (f"**Do not raise prices on these assumptions** — +10% models "
+            f"net {pkr(rec['net_profit'])}/month\n"
+            f"  ({rec['net_vs_base']:+,.0f} vs base) on "
+            f"{rec['volume_retention_pct']:.1f}% of today's volume, so "
+            "holding\n  prices beats the rise; re-check the elasticity "
+            "assumptions first.")
+
+
+def optimum_note():
+    margin = N["best_margin_over_next"]
+    small = "only a small margin" if margin < 25000 else f"{pkr(margin)}"
+    loses = (" and loses to +10% if demand is more elastic than assumed\n"
+             "  (most-elastic grid column)"
+             if N["best_loses_to_recommended_at_most_elastic"] else "")
+    return (f"The modelled optimum is {best['price_change']:+.0%}\n"
+            f"  ({pkr(best['net_profit'])}), but it beats the next step "
+            f"by {small}{loses} — staging buys the real elasticity\n"
+            "  reading before committing.")
+
+
+def safety_note():
+    if rec["retention_to_match_base_gp_pct"] is None \
+            or rec["breakeven_units"] is None \
+            or S["breakeven_base_units"] is None:
+        return ("**Safety margin:** no break-even exists at these "
+                "margins — contribution\n  per unit is not positive.")
+    return (f"**Safety margin:** at +10%, volume could fall to\n"
+            f"  {rec['retention_to_match_base_gp_pct']:.1f}% of today "
+            "before gross\n"
+            "  profit drops back to today's level; the model predicts\n"
+            f"  {rec['volume_retention_pct']:.1f}% retention. Break-even "
+            "volume\n"
+            f"  falls from {S['breakeven_base_units']:,.0f} units/month "
+            "at today's\n"
+            f"  prices to {rec['breakeven_units']:,.0f} at +10%.")
+
+
+def cut_note():
+    staff = fx["staff_count"]
+    cap = (" — beyond "
+           f"{staff}-staff capacity,\n  so the cut also forces a hire."
+           if not N["cut_feasible_at_current_staff"]
+           else f" — within {staff}-staff capacity.")
+    return (f"**A 10% price cut is the dangerous direction:** net "
+            f"collapses to\n  {pkr(cut['net_profit'])}/month "
+            f"({cut['net_vs_base']:+,.0f}) while\n"
+            f"  volume rises to {cut['units']:,.0f} units{cap}")
+
+
+def cost_note():
+    net = N["cost_plus10_no_rise_net"]
+    effect = ("nearly wipes out net profit" if 0 <= net < 50000
+              else "pushes net profit below zero" if net < 0
+              else f"cuts net profit to {pkr(net)}")
+    return (f"**Cost inflation is the bigger threat:** +10% unit costs "
+            f"with no\n  price rise {effect} (sensitivity grid); the\n"
+            "  +10% price rise is also the hedge.")
+
+
+def staffing_note():
+    staff = fx["staff_count"]
+    if N["one_fewer_staff_feasible_at_recommended"]:
+        return (f"**Staffing:** at +10% prices {staff - 1} staff could "
+                "serve the lower volume\n  (one wage saved), but "
+                f"holding {staff} through the trial month is the\n"
+                "  service-safe choice.")
+    return (f"**Staffing:** at +10% prices the current {staff} staff are "
+            "still needed\n  for the modelled volume; no wage saving "
+            "is assumed.")
 
 
 def readme():
@@ -62,32 +151,13 @@ break-even volume, and the staffing consequence of each direction.
 - **Baseline month:** revenue {pkr(base['revenue'])}, gross profit
   {pkr(base['gross_profit'])} ({S['base_margin_pct']:.1f}% margin),
   fixed costs {pkr(fx['total_monthly'])}, **net {pkr(base['net_profit'])}/month**
-  on {base['units']:,.0f} units (90-day totals / 3).
-- **Recommended: +10% prices, staged** — net {pkr(rec['net_profit'])}/month
-  ({rec['net_vs_base']:+,.0f}, +{rec['net_gain_pct']:.1f}% vs base) on
-  {rec['volume_retention_pct']:.1f}% of today's volume. Review one
-  month of real volume, then consider +15%.
-- The modelled optimum is {best['price_change']:+.0%}
-  ({pkr(best['net_profit'])}), but it beats +15% by only a small margin
-  and loses to +10% if demand is more elastic than assumed
-  (elasticity -2.2 grid row) — staging buys the real elasticity
-  reading before committing.
-- **Safety margin:** at +10%, volume could fall to
-  {rec['retention_to_match_base_gp_pct']:.1f}% of today before gross
-  profit drops back to today's level; the model predicts
-  {rec['volume_retention_pct']:.1f}% retention. Break-even volume
-  falls from {S['breakeven_base_units']:,.0f} units/month at today's
-  prices to {rec['breakeven_units']:,.0f} at +10%.
-- **A 10% price cut is the dangerous direction:** net collapses to
-  {pkr(cut['net_profit'])}/month ({cut['net_vs_base']:+,.0f}) while
-  volume rises to {cut['units']:,.0f} units — beyond 6-staff capacity,
-  so the cut also forces a hire.
-- **Cost inflation is the bigger threat:** +10% unit costs with no
-  price rise nearly wipes out net profit (sensitivity grid); the
-  +10% price rise is also the hedge.
-- **Staffing:** at +10% prices 5 staff could serve the lower volume
-  (one wage saved), but holding 6 through the trial month is the
-  service-safe choice.
+  on {base['units']:,.0f} units ({hist['days']}-day totals x 30/{hist['days']}).
+- {rec_headline()}
+- {optimum_note()}
+- {safety_note()}
+- {cut_note()}
+- {cost_note()}
+- {staffing_note()}
 
 | Price change | Units/month | Revenue | Net profit | Net vs base |
 |---|---:|---:|---:|---:|
@@ -95,8 +165,9 @@ break-even volume, and the staffing consequence of each direction.
 
 ## The method (plainly stated)
 
-**Baseline, never typed:** 90 days of daily sales by category in
-SQLite; baseline month = 90-day totals / 3 (`vw_category_monthly`).
+**Baseline, never typed:** {hist['days']} days of daily sales by category in
+SQLite; baseline month = {hist['days']}-day totals x 30/{hist['days']}
+(`vw_category_monthly`), units valued at today's shelf price/cost.
 **Demand model:** `units' = units x (1 + elasticity x price change)`,
 per-category elasticity assumptions (revenue-weighted
 {S['weighted_elasticity']}), claimed only for -10%..+20%.
@@ -126,11 +197,11 @@ staffing scenarios.
 | `outputs/sensitivity_elasticity_SAMPLE.csv` | Price × elasticity net-profit grid |
 | `outputs/sensitivity_cost_SAMPLE.csv` | Price × cost-inflation net-profit grid |
 | `outputs/breakeven_SAMPLE.csv` | Break-even units + retention floor per scenario |
-| `outputs/staffing_SAMPLE.csv` | 5/6/7-staff capacity, utilisation, net |
+| `outputs/staffing_SAMPLE.csv` | Staffing capacity, utilisation, net (one fewer / current / one more) |
 | `outputs/scenario_curve.png` | Net profit by price change with elasticity band |
 | `outputs/sensitivity_heatmap.png` | Price × elasticity heatmap |
 | `outputs/breakeven_chart.png` | Gross profit vs fixed costs, base vs +10% |
-| `outputs/history_daily.png` | 90-day daily revenue history |
+| `outputs/history_daily.png` | {hist['days']}-day daily revenue history |
 | `data/raw/daily_sales_SAMPLE.csv` | SAMPLE history: {hist['days']} days × {hist['categories']} categories |
 | `data/raw/categories_SAMPLE.csv` | Price, cost, elasticity assumption per category |
 | `data/raw/data_manifest.json` | Generation contract + fixed costs + assumptions |
@@ -221,11 +292,11 @@ delivery on synthetic data — Mianwali General Store, a fictional
 general store, {hist['days']} days, {hist['categories']} categories.
 The skill and the method are real, the business is not. The sample
 shows the full decision: baseline net {pkr(base['net_profit'])}/month;
-+10% prices modelled at {pkr(rec['net_profit'])} (+{rec['net_gain_pct']:.1f}%)
++10% prices modelled at {pkr(rec['net_profit'])} ({gain_pct()})
 with volume retention {rec['volume_retention_pct']:.1f}% against a
 {rec['retention_to_match_base_gp_pct']:.1f}% safety floor; a 10% cut
-collapsing net to {pkr(cut['net_profit'])} and outgrowing staffing
-capacity. Elasticities are labelled assumptions and stress-tested,
+collapsing net to {pkr(cut['net_profit'])}{' and outgrowing staffing capacity' if not N['cut_feasible_at_current_staff'] else ''}.
+Elasticities are labelled assumptions and stress-tested,
 never dressed up as measurements.
 
 ## Tiers (Hashir's band)
@@ -277,7 +348,7 @@ value is invented (seed 44). No real business or person is involved.
 | `processed/scenario_warehouse.db` | — | Built SQLite warehouse (NOT committed; rebuilds from scripts) |
 | `schema.sql` | — | Raw + fact + dimension + audit + 2 views DDL |
 
-## Baseline month by category (90-day totals / 3)
+## Baseline month by category ({hist['days']}-day totals x 30/{hist['days']})
 
 | Category | Price PKR | Cost PKR | Elasticity (assumed) | Units/month | Revenue/month |
 |---|---:|---:|---:|---:|---:|
@@ -300,7 +371,8 @@ Baseline month totals: {base['units']:,.0f} units, revenue
   whose prices never changed.
 - Daily units are Poisson draws around a mean with a weekend lift
   (×1.18) and a small upward trend (+5.4% over the quarter).
-- Baseline month = 90-day totals / 3 (a 30-day month); no seasonal
+- Baseline month = {hist['days']}-day totals x 30/{hist['days']} (a 30-day
+  month), units valued at today's shelf price/cost; no seasonal
   adjustment.
 - Demand model is linear and claimed only for -10%..+20% price change.
 """

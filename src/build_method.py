@@ -4,6 +4,7 @@
 Run: python3 src/build_method.py
 """
 import re
+import sys
 from pathlib import Path
 
 from reportlab.lib.pagesizes import A4
@@ -23,6 +24,9 @@ def esc(text):
 
 
 def main():
+    if not (ROOT / "docs/method.md").exists():
+        print("FAIL: docs/method.md not found", file=sys.stderr)
+        raise SystemExit(1)
     lines = (ROOT / "docs/method.md").read_text().splitlines()
     story, para, code = [], [], []
 

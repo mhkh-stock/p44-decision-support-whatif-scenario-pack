@@ -13,7 +13,7 @@ value is invented (seed 44). No real business or person is involved.
 | `processed/scenario_warehouse.db` | — | Built SQLite warehouse (NOT committed; rebuilds from scripts) |
 | `schema.sql` | — | Raw + fact + dimension + audit + 2 views DDL |
 
-## Baseline month by category (90-day totals / 3)
+## Baseline month by category (90-day totals x 30/90)
 
 | Category | Price PKR | Cost PKR | Elasticity (assumed) | Units/month | Revenue/month |
 |---|---:|---:|---:|---:|---:|
@@ -41,6 +41,7 @@ PKR 408,867/month.
   whose prices never changed.
 - Daily units are Poisson draws around a mean with a weekend lift
   (×1.18) and a small upward trend (+5.4% over the quarter).
-- Baseline month = 90-day totals / 3 (a 30-day month); no seasonal
+- Baseline month = 90-day totals x 30/90 (a 30-day
+  month), units valued at today's shelf price/cost; no seasonal
   adjustment.
 - Demand model is linear and claimed only for -10%..+20% price change.

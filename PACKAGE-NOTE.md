@@ -20,11 +20,11 @@ delivery on synthetic data — Mianwali General Store, a fictional
 general store, 90 days, 6 categories.
 The skill and the method are real, the business is not. The sample
 shows the full decision: baseline net PKR 408,867/month;
-+10% prices modelled at PKR 631,989 (+54.6%)
++10% prices modelled at PKR 631,989 (+54.6% vs base)
 with volume retention 81.5% against a
 66.8% safety floor; a 10% cut
-collapsing net to PKR 18,728 and outgrowing staffing
-capacity. Elasticities are labelled assumptions and stress-tested,
+collapsing net to PKR 18,728 and outgrowing staffing capacity.
+Elasticities are labelled assumptions and stress-tested,
 never dressed up as measurements.
 
 ## Tiers (Hashir's band)
